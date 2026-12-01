@@ -8,6 +8,8 @@ for(const [list,count,papers] of [[sandbox.window.STAGE1_QUESTIONS,100,2],[sandb
 }
 const all=[...sandbox.window.STAGE1_QUESTIONS,...sandbox.window.QUESTIONS];assert.equal(new Set(all.map(q=>q.id)).size,240);
 const html=fs.readFileSync(path.join(dist,'index.html'),'utf8');
+assert.ok(fs.readFileSync(path.join(root,'index.html'),'utf8').includes('./dist/index.html'),'Missing repository root entry');
+assert.ok(fs.existsSync(path.join(root,'.nojekyll')),'Missing root .nojekyll');
 for(const [,file] of html.matchAll(/(?:src|href)="([^"]+)"/g))if(!/^(?:https?:|#|data:)/.test(file))assert.ok(fs.existsSync(path.join(dist,file)),`Missing asset: ${file}`);
 for(let i=1;i<=4;i++)assert.ok(fs.existsSync(path.join(dist,'papers',`paper-${i}.pdf`)));
 for(let i=1;i<=2;i++)assert.ok(fs.existsSync(path.join(dist,'papers',`stage1-paper-${i}.docx`)));
